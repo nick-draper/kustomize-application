@@ -4,7 +4,7 @@ Use the one local Minikube profile, named `minikube`. The commands pass `--conte
 
 These are the steps and the tests. Running them is left to you.
 
-You need Docker, Minikube, and kubectl. Argo CD v3.5.6 is the cluster install because that release ships Kustomize 5.8.1. The repo server must print `v5.8.1`. A 5.6 binary will not render `sourceValue` or `kind: Deployment|StatefulSet|Job`.
+You need Docker, Minikube, and kubectl. Argo CD v3.5.6 is the cluster install because that release ships Kustomize 5.8.1. The repo server must print `v5.8.1` here (OpenShift GitOps 1.22.2 and later print `v5.8.2`, which the scripts also accept). A 5.6 binary will not render `sourceValue` or `kind: Deployment|StatefulSet|Job`.
 
 One node cannot carry both compute profiles, and it cannot be two environments at once. The profile starts with two nodes. `scripts/verify.sh` labels them `cpu` and `gpu`, then moves `my.cluster/environment` through `dev`, `qa`, and `prod`.
 
@@ -39,7 +39,7 @@ kubectl --context minikube patch configmap argocd-cm -n argocd --type merge --pa
 kubectl --context minikube apply -f argocd/applications.yaml
 ```
 
-`kustomize version` must print `v5.8.1`. The Applications track `main` of this repository. The overlays pin `kustomize-library` to a commit.
+`kustomize version` must print `v5.8.1` (or `v5.8.2` on OpenShift GitOps 1.22.2 and later). On this branch the Applications track `openshift-gitops-1.22` of this repository. The overlays pin `kustomize-library` to a commit.
 
 `argocd/job-health.yaml` tells Argo CD that a running Job is healthy. The example Job uses `registry.k8s.io/pause:3.10`, which does not exit. Without that check, sync waits on wave 76 and never applies the CronJob at wave 78.
 
@@ -56,7 +56,7 @@ The script is `kubectl` only. For each of `dev`, `qa`, and `prod` it checks:
 | Check | Pass |
 | --- | --- |
 | Application `example-dev`, `example-qa`, `example-main` | `.status.sync.status` is `Synced` |
-| Repo server | `kustomize version` is `v5.8.1` |
+| Repo server | `kustomize version` is `v5.8.1` or `v5.8.2` |
 | `example-deployment` | environment and `gpu` affinity, wave `70`, running on the gpu node |
 | `example-statefulset-notin-afm` | `cpu` affinity, `scale.spectrum.ibm.com/role` `NotIn` `afm`, wave `70`, cpu node |
 | `example-statefulset-afm-allowed` | `cpu` affinity, no AFM expression, wave `70`, cpu node |
@@ -99,4 +99,4 @@ kubectl --context minikube get namespace dev \
 kubectl --context minikube get configmap scheduling-settings -n dev
 ```
 
-Pass values are `v5.8.1`, `Synced`, `gpu`, `70`, `NotIn`, an empty AFM operator on the allowed StatefulSet, `76`, `0 * * * *`, and `-10`. The ConfigMap get must exit non-zero. `./scripts/verify.sh` runs these checks, then repeats them after relabeling the nodes for `qa` and `prod`.
+Pass values are `v5.8.1` or `v5.8.2`, `Synced`, `gpu`, `70`, `NotIn`, an empty AFM operator on the allowed StatefulSet, `76`, `0 * * * *`, and `-10`. The ConfigMap get must exit non-zero. `./scripts/verify.sh` runs these checks, then repeats them after relabeling the nodes for `qa` and `prod`.

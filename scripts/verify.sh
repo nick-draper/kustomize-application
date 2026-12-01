@@ -28,8 +28,13 @@ echo "Context ${ctx}"
 kubectl --context "${ctx}" cluster-info >/dev/null 2>&1 || fail "context ${ctx} is not reachable. Run ./scripts/deploy.sh"
 
 echo "Argo CD Kustomize"
+# v5.8.1: upstream Argo CD v3.5.6 (this Minikube install) and OpenShift GitOps 1.22.0-1.22.1.
+# v5.8.2: OpenShift GitOps 1.22.2-1.22.4. The library renders the same output on both.
 ver=$(kubectl --context "${ctx}" exec -n argocd deploy/argocd-repo-server -- kustomize version)
-need "${ver}" "v5.8.1" "repo server kustomize version"
+case "${ver}" in
+  v5.8.1 | v5.8.2) echo "  ${ver}" ;;
+  *) fail "repo server kustomize version: got '${ver}', expected v5.8.1 or v5.8.2" ;;
+esac
 
 for app in example-dev example-qa example-main; do
   status=$(kubectl --context "${ctx}" get application "${app}" -n argocd -o jsonpath='{.status.sync.status}')

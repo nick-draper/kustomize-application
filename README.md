@@ -1,4 +1,4 @@
-[![Kustomize](https://img.shields.io/badge/Kustomize-5.8.1-326ce5?logo=kubernetes&logoColor=white)](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.8.1)
+[![Kustomize](https://img.shields.io/badge/Kustomize-5.8.1%20%7C%205.8.2-326ce5?logo=kubernetes&logoColor=white)](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.8.1)
 [![Argo CD](https://img.shields.io/badge/Argo%20CD-3.5.6-ef7b4d?logo=argo&logoColor=white)](https://github.com/argoproj/argo-cd/releases/tag/v3.5.6)
 [![Scope](https://img.shields.io/badge/scope-minikube%20example-0e6027)](docs/minikube.md)
 [![Last commit](https://img.shields.io/github/last-commit/nick-draper/kustomize-application)](https://github.com/nick-draper/kustomize-application/commits/main)
@@ -7,7 +7,7 @@
 
 Three overlays, `dev`, `qa`, and `main`, on the components in [kustomize-library](https://github.com/nick-draper/kustomize-library). `main` is production: the namespace and the node environment are `prod`.
 
-Argo CD v3.5.6 renders the overlays. That release ships Kustomize 5.8.1, which is the version `sourceValue` and `kind: Deployment|StatefulSet|Job` require.
+Argo CD v3.5.6 renders the overlays on Minikube. That release ships Kustomize 5.8.1. Red Hat OpenShift GitOps 1.22.2 to 1.22.4 ship 5.8.2 (1.22.0 and 1.22.1 ship 5.8.1). The overlays pin the library's `openshift-gitops-1.22` branch, which renders the same output on both, and `sourceValue` and `kind: Deployment|StatefulSet|Job` work on both.
 
 ## Who this is for
 
@@ -45,7 +45,7 @@ The overlays pin `kustomize-library` to one commit. Argo CD tracks `main` of thi
 
 - GPU device requests. The gpu node only needs the label `my.cluster/compute=gpu`
 - A cluster other than the Minikube profile named `minikube`
-- Kustomize versions other than 5.8.1
+- Kustomize versions other than 5.8.1 and 5.8.2
 
 ## Further reading
 

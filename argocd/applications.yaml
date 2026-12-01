@@ -8,7 +8,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/nick-draper/kustomize-application.git
-    targetRevision: main
+    targetRevision: openshift-gitops-1.22
     path: overlays/dev
   destination:
     server: https://kubernetes.default.svc
@@ -29,7 +29,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/nick-draper/kustomize-application.git
-    targetRevision: main
+    targetRevision: openshift-gitops-1.22
     path: overlays/qa
   destination:
     server: https://kubernetes.default.svc
@@ -50,7 +50,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/nick-draper/kustomize-application.git
-    targetRevision: main
+    targetRevision: openshift-gitops-1.22
     path: overlays/main
   destination:
     server: https://kubernetes.default.svc

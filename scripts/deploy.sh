@@ -64,7 +64,10 @@ kubectl --context "${ctx}" wait --for=condition=Established crd/applications.arg
 kubectl --context "${ctx}" patch configmap argocd-cm -n argocd --type merge --patch-file argocd/job-health.yaml
 
 ver=$(kubectl --context "${ctx}" exec -n argocd deploy/argocd-repo-server -- kustomize version)
-[ "${ver}" = "v5.8.1" ] || fail "Argo CD repo server kustomize is '${ver}', expected v5.8.1"
+case "${ver}" in
+  v5.8.1 | v5.8.2) ;;
+  *) fail "Argo CD repo server kustomize is '${ver}', expected v5.8.1 or v5.8.2" ;;
+esac
 
 echo "Applications"
 kubectl --context "${ctx}" apply -f argocd/applications.yaml

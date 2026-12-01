@@ -6,6 +6,6 @@ resources:
   - resources/
 
 components:
-  - https://github.com/nick-draper/kustomize-library.git//components/node-affinity?ref=55075ad30a38a4c34226e8a43d301da22c54b27e
-  - https://github.com/nick-draper/kustomize-library.git//components/labels/argocd?ref=55075ad30a38a4c34226e8a43d301da22c54b27e
-  - https://github.com/nick-draper/kustomize-library.git//components/sync-waves?ref=55075ad30a38a4c34226e8a43d301da22c54b27e
+  - https://github.com/nick-draper/kustomize-library.git//components/node-affinity?ref=213852e818adfcd91fb7ff608be5fbc1db6b2f6b
+  - https://github.com/nick-draper/kustomize-library.git//components/labels/argocd?ref=213852e818adfcd91fb7ff608be5fbc1db6b2f6b
+  - https://github.com/nick-draper/kustomize-library.git//components/sync-waves?ref=213852e818adfcd91fb7ff608be5fbc1db6b2f6b
